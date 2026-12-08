@@ -24,6 +24,30 @@
           "value": "这是 Hägele 原文在一般维数下留下的第一个字数情形。维数至少为四时，迹展开中的多个三角形可以共用一条边。本题与定理 1 合起来便得到所有正有限维数的 (3,3) 下界。"
         }
       },
+      "review": {
+        "boundary_cases": "Dimension four is included. The original paper handles dimensions one through three. Cyclic classes include both alternating words and all three nonalternating classes. Commuting pairs, including zero inputs, give equality.",
+        "correspondence": {
+          "conclusion": "The ordinary trace of exp(3H+3K) is bounded above by the twenty-word trace mean. Both traces in the comparison are real: the exponential of the Hermitian sum is Hermitian, and taking adjoints reverses ordered words and conjugates their traces.",
+          "correspondence": "The guard fixes the original dimension range, NormedSpace.exp supplies matrix exponentials, and the real scalars 3 act on H and K. The word-mean formula is the exact cyclic re-expression of the complete sum. Taking real parts preserves the real trace comparison.",
+          "definitions": "Equation (1) and the preceding paragraph use the ordinary trace of the sum of all words divided by the binomial count. Here there are twenty ordered words in exp H and exp K. By cyclicity, AAABBB, AABABB, AABBAB and ABABAB represent classes of sizes 6, 6, 6 and 2. The Lean definition sums those traces with those weights and divides by 20.",
+          "hypotheses": "For each dimension d ≥ 4, quantify both complex d by d matrices with separate Hermitian assumptions. Fin d gives exactly d rows and columns. Matrix commutation and spectral assumptions on H or K are unnecessary.",
+          "reviewer": "site-review-Fvlwp_cF7BtMQrD9FsiGbSXurFuIg0oi8OXB_8ZMxrg",
+          "scope": "This is the (3,3) lower comparison in §7(iii). Theorem 1(b) gives d = 1,2 and Theorem 1(c) gives d = 3 since 3+3 ≤ 7. The upstream dimension-four record gives the d = 4 instance and L33_all covers every d ≥ 4.",
+          "source_statement": "Hägele arXiv:2611.00129v1, §7(iii) p. 8, asks whether the (3,3) lower bound of Equation (1) p. 2 extends to every d ≥ 4. The frozen English and Chinese statements both ask exactly this."
+        },
+        "dependencies": "Frozen manuscript and target, arXiv:2611.00129v1, and the registered Lean 4.35.0 and Mathlib revision 56a005855ea17e0b0958f73ec801ae140b0a1679. The target imports Mathlib. The solution evidence invokes RefinedBMV.L33_all at trureturing revision 5946c2135a8058501e3e5253290a7f766ae1443c.",
+        "domains": "Natural dimension d satisfying 4 ≤ d; arbitrary complex square matrices indexed by Fin d; ordinary trace and real inequality.",
+        "evidence": {
+          "audit_sha256": "23ae574d9d879978be57d8a2fe622dd88bc933ddc7b0fed460551207c7cb335f",
+          "owner_pull_request": 1,
+          "proposal_sha256": "0af705f11cf241aa6f0c2c168eaf6bf130b6268ddb2c6b01a5a0564d824c6e34"
+        },
+        "nonvacuity": "At every allowed dimension H = K = 0 is an admissible pair, yielding equality with both traces equal to d. The hypotheses also allow noncommuting Hermitian pairs.",
+        "preparer": "site-publication-6768fd847de9edfa172153e30199619b5e8fd22f",
+        "reviewer": "site-review-Fvlwp_cF7BtMQrD9FsiGbSXurFuIg0oi8OXB_8ZMxrg",
+        "source_sha256": "beb366133deacac7adbb97775f527142a0c387b7343af9c9602a04fbd96b5a6a",
+        "target_digest": "e1b4e5a01e874cfbda6f980f58fa76dffd670553e0b792cfbd4fecf689cf7cdc"
+      },
       "source": {
         "authors": [
           "Daniel Hägele"
@@ -34,7 +58,7 @@
         "revision": "6768fd847de9edfa172153e30199619b5e8fd22f",
         "sha256": "beb366133deacac7adbb97775f527142a0c387b7343af9c9602a04fbd96b5a6a"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "e1b4e5a01e874cfbda6f980f58fa76dffd670553e0b792cfbd4fecf689cf7cdc"
     }
   }
