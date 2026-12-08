@@ -1,0 +1,87 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let \\(d\\ge 4\\) be an integer and let \\(H,K\\) be complex Hermitian \\(d\\times d\\) matrices.",
+      "id": "dimension-and-matrices",
+      "lean_fragment": "∀ (d : ℕ), 4 ≤ d → ∀ (H K : Matrix (Fin d) (Fin d) ℂ),\n    H.IsHermitian → K.IsHermitian →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the twenty ordered words of length six with three letters of each kind",
+      "id": "word-products-and-average",
+      "lean_fragment": "(6 * Matrix.trace (A * (A * (A * (B * (B * B))))) +\n   6 * Matrix.trace (A * (A * (B * (A * (B * B))))) +\n   6 * Matrix.trace (A * (A * (B * (B * (A * B))))) +\n   2 * Matrix.trace (A * (B * (A * (B * (A * B)))))) / 20",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\operatorname{Tr}\\exp(3H+3K)\\ \\le\\",
+      "id": "real-trace-lower-bound",
+      "lean_fragment": "(Matrix.trace (NormedSpace.exp ((3 : ℝ) • H + (3 : ℝ) • K))).re ≤\n      (hageleWordMean33 (NormedSpace.exp H) (NormedSpace.exp K)).re",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-6768fd847de9edfa172153e30199619b5e8fd22f",
+  "reading": {
+    "en": {
+      "contribution": "The target states the lower inequality of Equation (1) for exactly the (3,3) case of §7(iii) at every dimension d ≥ 4. Four cyclic trace classes encode the complete twenty-word mean.",
+      "credit": "Daniel Hägele poses this range in arXiv:2611.00129v1. Theorem 1(b) proves dimensions one and two and Theorem 1(c) proves dimension three. Wenlin Zhang's trureturing PR #32600 proves dimension four and PR #32612 proves the bound in all finite dimensions.",
+      "motivation": "The (3,3) word count is the first one Hägele leaves open in general dimension. In dimension at least four a trace-expansion edge can lie in several index triangles.",
+      "statement": "Let \\(d\\ge 4\\) be an integer and let \\(H,K\\) be complex Hermitian \\(d\\times d\\) matrices. Put \\(A=\\exp H\\) and \\(B=\\exp K\\). Let \\(\\mathcal W_{3,3}\\) be the twenty ordered words of length six with three letters of each kind. For a word \\(w\\), write \\(w(A,B)\\) for the corresponding matrix product in order. Does the following inequality hold for every such pair?\n\\[\n\\operatorname{Tr}\\exp(3H+3K)\\ \\le\\\n\\frac{1}{20}\\sum_{w\\in\\mathcal W_{3,3}}\\operatorname{Tr} w(A,B).\n\\]\nHere \\(\\operatorname{Tr}\\) is the ordinary, unnormalized trace. The exponential on the left is Hermitian, and reversing the words pairs conjugate traces on the right, so both sides are real.",
+      "title": "The refined Bessis–Moussa–Villani lower bound for three letters of each kind in dimensions at least four"
+    },
+    "zh": {
+      "contribution": "冻结目标表述 §7(iii) 在每个 d ≥ 4 的维数下所问的 (3,3) 情形及式 (1) 的下界。四个循环类的加权迹等于全部二十个有序字的迹平均。",
+      "credit": "Daniel Hägele 在 arXiv:2611.00129v1 提出这一范围的问题。原文定理 1(b) 证明维数一、二，定理 1(c) 证明维数三。Wenlin Zhang 的 trureturing PR #32600 证明维数四，PR #32612 证明全体有限维数的下界。",
+      "motivation": "(3,3) 是 Hägele 在一般维数下留下的首个字数情形。维数至少为四时，迹展开中的一条边可以属于多个指标三角形。",
+      "statement": "设 \\(d\\ge 4\\) 为整数，\\(H,K\\) 为 \\(d\\times d\\) 复 Hermitian 矩阵。令 \\(A=\\exp H\\)、\\(B=\\exp K\\)，并用 \\(\\mathcal W_{3,3}\\) 表示两种字母各出现三次的全部二十个长度为六的有序单词。对每个单词 \\(w\\)，令 \\(w(A,B)\\) 表示按字母顺序相乘所得的矩阵。对任意这样的 \\(H,K\\)，下列不等式是否成立？\n\\[\n\\operatorname{Tr}\\exp(3H+3K)\\ \\le\\\n\\frac{1}{20}\\sum_{w\\in\\mathcal W_{3,3}}\\operatorname{Tr} w(A,B).\n\\]\n这里 \\(\\operatorname{Tr}\\) 为通常的非归一化迹。左侧指数矩阵是 Hermitian 的，右侧按单词反序将迹与其复共轭配对，因此两边都是实数。",
+      "title": "维数至少为四时每种字母各出现三次的精细 Bessis–Moussa–Villani 下界"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-004816-C969-RefinedBMV33DimensionsAtLeastFour",
+  "review_scope": {
+    "boundary_cases": "Dimension four is included. The original paper handles dimensions one through three. Cyclic classes include both alternating words and all three nonalternating classes. Commuting pairs, including zero inputs, give equality.",
+    "correspondence": {
+      "conclusion": "The ordinary trace of exp(3H+3K) is bounded above by the twenty-word trace mean. Both traces in the comparison are real: the exponential of the Hermitian sum is Hermitian, and taking adjoints reverses ordered words and conjugates their traces.",
+      "correspondence": "The guard fixes the original dimension range, NormedSpace.exp supplies matrix exponentials, and the real scalars 3 act on H and K. The word-mean formula is the exact cyclic re-expression of the complete sum. Taking real parts preserves the real trace comparison.",
+      "definitions": "Equation (1) and the preceding paragraph use the ordinary trace of the sum of all words divided by the binomial count. Here there are twenty ordered words in exp H and exp K. By cyclicity, AAABBB, AABABB, AABBAB and ABABAB represent classes of sizes 6, 6, 6 and 2. The Lean definition sums those traces with those weights and divides by 20.",
+      "hypotheses": "For each dimension d ≥ 4, quantify both complex d by d matrices with separate Hermitian assumptions. Fin d gives exactly d rows and columns. Matrix commutation and spectral assumptions on H or K are unnecessary.",
+      "reviewer": "site-review-Fvlwp_cF7BtMQrD9FsiGbSXurFuIg0oi8OXB_8ZMxrg",
+      "scope": "This is the (3,3) lower comparison in §7(iii). Theorem 1(b) gives d = 1,2 and Theorem 1(c) gives d = 3 since 3+3 ≤ 7. The upstream dimension-four record gives the d = 4 instance and L33_all covers every d ≥ 4.",
+      "source_statement": "Hägele arXiv:2611.00129v1, §7(iii) p. 8, asks whether the (3,3) lower bound of Equation (1) p. 2 extends to every d ≥ 4. The frozen English and Chinese statements both ask exactly this."
+    },
+    "dependencies": "Frozen manuscript and target, arXiv:2611.00129v1, and the registered Lean 4.35.0 and Mathlib revision 56a005855ea17e0b0958f73ec801ae140b0a1679. The target imports Mathlib. The solution evidence invokes RefinedBMV.L33_all at trureturing revision 5946c2135a8058501e3e5253290a7f766ae1443c.",
+    "domains": "Natural dimension d satisfying 4 ≤ d; arbitrary complex square matrices indexed by Fin d; ordinary trace and real inequality.",
+    "nonvacuity": "At every allowed dimension H = K = 0 is an admissible pair, yielding equality with both traces equal to d. The hypotheses also allow noncommuting Hermitian pairs.",
+    "preparer": "site-publication-6768fd847de9edfa172153e30199619b5e8fd22f",
+    "reviewer": "site-review-Fvlwp_cF7BtMQrD9FsiGbSXurFuIg0oi8OXB_8ZMxrg",
+    "source_sha256": "beb366133deacac7adbb97775f527142a0c387b7343af9c9602a04fbd96b5a6a",
+    "target_digest": "e1b4e5a01e874cfbda6f980f58fa76dffd670553e0b792cfbd4fecf689cf7cdc"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Daniel Hägele"
+    ],
+    "locator": "arXiv:2611.00129v1, equation (1) (p. 2), §7(iii) (p. 8), the (3,3) lower bound for d ≥ 4.",
+    "path": "README.md",
+    "prior_credit": "Hägele proves the (3,3) case for d ≤ 3 in Theorem 1. The trureturing development by Wenlin Zhang (GitHub AlyciaBHZ) first covers d = 4 in PR #32600 and then all finite dimensions in PR #32612. The frozen Lean theorem RefinedBMV.L33_all covers the whole d ≥ 4 range of this question.",
+    "revision": "6768fd847de9edfa172153e30199619b5e8fd22f",
+    "sha256": "beb366133deacac7adbb97775f527142a0c387b7343af9c9602a04fbd96b5a6a"
+  },
+  "source_digest": "beb366133deacac7adbb97775f527142a0c387b7343af9c9602a04fbd96b5a6a",
+  "sources": {
+    "README.md": {
+      "sha256": "beb366133deacac7adbb97775f527142a0c387b7343af9c9602a04fbd96b5a6a"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped Matrix.Norms.L2Operator\n\n/-- Average trace of the twenty words with three letters of each kind.\nCyclic invariance of the trace gives four orbits of sizes 6, 6, 6, and 2. -/\nnoncomputable def hageleWordMean33 {d : ℕ} (A B : Matrix (Fin d) (Fin d) ℂ) : ℂ :=\n  (6 * Matrix.trace (A * (A * (A * (B * (B * B))))) +\n   6 * Matrix.trace (A * (A * (B * (A * (B * B))))) +\n   6 * Matrix.trace (A * (A * (B * (B * (A * B))))) +\n   2 * Matrix.trace (A * (B * (A * (B * (A * B)))))) / 20\n\ndef wishpool_target_prop : Prop :=\n  ∀ (d : ℕ), 4 ≤ d → ∀ (H K : Matrix (Fin d) (Fin d) ℂ),\n    H.IsHermitian → K.IsHermitian →\n    (Matrix.trace (NormedSpace.exp ((3 : ℝ) • H + (3 : ℝ) • K))).re ≤\n      (hageleWordMean33 (NormedSpace.exp H) (NormedSpace.exp K)).re\n",
+    "state": "preparing",
+    "target_digest": "e1b4e5a01e874cfbda6f980f58fa76dffd670553e0b792cfbd4fecf689cf7cdc"
+  },
+  "target_id": "proposition"
+}

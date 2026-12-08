@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Dimension four is the first included value. Theorem 1(b) covers one and two and 1(c) covers three.",
+      "clause": "dimension-and-matrices",
+      "conclusion": "The comparison is universally asserted for all admissible pairs at each admissible dimension.",
+      "definitions": "Matrix (Fin d) (Fin d) ℂ gives complex square matrices of order d. IsHermitian gives equality with the conjugate transpose.",
+      "dependencies": "Equation (1), §7(iii), and the fixed Mathlib matrix types.",
+      "hypotheses": "The two independent Hermitian hypotheses and the dimension guard are exactly the conditions of Equation (1) and §7(iii).",
+      "nonvacuity": "H = K = 0 are Hermitian in every allowed dimension.",
+      "quantifiers": "For every integer d ≥ 4 and every pair H,K at that size. Natural numbers with the lower guard express the same dimension set.",
+      "scope_and_credit": "The range is Hägele's (3,3) question. The separate (4,3) count in §7(iii) has a different word set.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The alternating class has period two. Reversal exchanges the AABABB and AABBAB classes, and preserves the other two classes up to rotation.",
+      "clause": "word-products-and-average",
+      "conclusion": "The cyclic weighted expression gives exactly the full trace mean in Equation (1).",
+      "definitions": "The four representatives AAABBB, AABABB, AABBAB and ABABAB have orbit sizes 6, 6, 6 and 2. Multiplication reads each word in order and Matrix.trace sums its diagonal entries. The divisor is binomial(6,3) = 20.",
+      "dependencies": "Equation (1) and its preceding definition, trace cyclicity, and the fixed identity RefinedBMV.wordMean_eq_enumerated for the equivalent formula.",
+      "hypotheses": "The cyclic identity holds for arbitrary complex square matrices of the same size. For the target A = exp H and B = exp K.",
+      "nonvacuity": "The independent enumeration produces all twenty distinct words. Equal commuting products still retain their twenty word occurrences.",
+      "quantifiers": "All six-position choices of three positions for A occur exactly once in the complete sum before grouping by cyclic rotations.",
+      "scope_and_credit": "The averaging convention is Hägele's, and trureturing's enumeration formalizes the same convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The comparison is weak and includes equality when H and K commute. The d = 4 archive witnesses that instance of the same comparison.",
+      "clause": "real-trace-lower-bound",
+      "conclusion": "The exponential trace is on the lower side. The trace of the exponential is real, and reversing every word gives the conjugate trace, so .re compares the stated real quantities.",
+      "definitions": "NormedSpace.exp is the matrix exponential with the matrix operator norm instance. Multiplying by the real scalar 3 and taking the ordinary traces of the exponential and word mean implements Equation (1).",
+      "dependencies": "Equation (1), trace and adjoint identities, and Mathlib matrix exponentiation. The independently identified complete proof uses RefinedBMV.L33_all.",
+      "hypotheses": "H and K are Hermitian, so exp H, exp K and exp(3H+3K) are Hermitian.",
+      "nonvacuity": "H = K = 0 yields exp H = exp K = I and both ordinary traces equal d.",
+      "quantifiers": "At each admissible d the same weak inequality is required for all Hermitian H,K.",
+      "scope_and_credit": "Hägele posed the higher-dimensional question. Trureturing PR #32600 gives d = 4, and PR #32612 gives the full range.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "0af705f11cf241aa6f0c2c168eaf6bf130b6268ddb2c6b01a5a0564d824c6e34",
+  "repository": "lean4human/L4H-20261208-004816-C969-RefinedBMV33DimensionsAtLeastFour",
+  "reviewer_operation": "site-review-Fvlwp_cF7BtMQrD9FsiGbSXurFuIg0oi8OXB_8ZMxrg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Equation (1), the immediately preceding word-mean definition and §7(iii) give the complete (3,3) lower comparison at d ≥ 4. The three clauses account for the dimension, universal quantifiers, Hermitian matrices, both matrix exponentials, all twenty ordered products, the ordinary trace and average, and the inequality direction. The word-average trace is real by reversal and conjugation, and the exponential trace is real by Hermitian symmetry. Both registered languages express the same claim. Theorem 1(b)–(c) and the later trureturing results are credited at their respective scopes.",
+  "source_digest": "beb366133deacac7adbb97775f527142a0c387b7343af9c9602a04fbd96b5a6a",
+  "target_id": "proposition"
+}
